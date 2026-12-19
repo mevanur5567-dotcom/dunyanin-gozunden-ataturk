@@ -12,14 +12,26 @@
 header{background:linear-gradient(135deg,#570713,#8b1022 60%,#a91b2e);color:#fff;padding:18px max(5vw,20px);position:sticky;top:0;z-index:10;box-shadow:0 5px 22px #35030b35}
 .headrow{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .brand{font-size:19px;letter-spacing:1.6px;font-weight:bold}.brand small{display:block;color:#e9d5ae;font:10px Arial,sans-serif;letter-spacing:3px;margin-top:3px}
-nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font:12px Arial,sans-serif;padding:8px 10px;border-radius:20px}nav a:hover{background:#ffffff20;color:#f2d99d}
+nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+nav a{color:#fff;text-decoration:none;font:12px Arial,sans-serif;padding:8px 10px;border-radius:20px;transition:0.2s}
+nav a:hover{background:#ffffff20;color:#f2d99d}
+.lang-btn{background:var(--gold);color:#42101a;border:none;border-radius:20px;padding:7px 14px;font:bold 12px Arial,sans-serif;cursor:pointer;letter-spacing:.5px;transition:0.2s}
+.lang-btn:hover{background:#e7cb8c}
+
 main{max-width:1120px;margin:auto;padding:0 22px}
 .hero{margin:36px auto 28px;background:linear-gradient(120deg,#650b18,#97182b);color:#fff;border:1px solid var(--gold);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 18px 45px #580b1918}
 .hero:before,.hero:after{content:"✦";position:absolute;color:#d9b96e;font-size:42px;opacity:.55}.hero:before{top:16px;left:22px}.hero:after{right:25px;bottom:18px}
-.hero-inner{padding:60px 8%;text-align:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;color:#e7cb8c;text-transform:uppercase}
+.hero-inner{padding:54px 8%;text-align:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;color:#e7cb8c;text-transform:uppercase}
 h1{font-size:clamp(34px,6vw,65px);line-height:1.08;margin:17px 0 12px;letter-spacing:1px}.hero p{max-width:780px;margin:18px auto;color:#fff5f0;font-size:17px}
 .goldline{width:115px;height:2px;background:var(--gold);margin:24px auto}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;border-radius:24px;padding:11px 20px;font: bold 13px Arial,sans-serif;letter-spacing:.4px}.btn.gold{background:var(--gold);color:#42101a}.btn.clear{border:1px solid #e7cb8c;color:#fff}
+
+/* Hızlı Geçiş Tuşları */
+.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;text-decoration:none;border-radius:24px;padding:10px 18px;font:bold 12px Arial,sans-serif;letter-spacing:.4px;transition:0.2s}
+.btn.gold{background:var(--gold);color:#42101a}
+.btn.gold:hover{background:#e7cb8c}
+.btn.clear{border:1px solid #e7cb8c;color:#fff;background:#ffffff10}
+.btn.clear:hover{background:#ffffff25}
 
 /* Görsel Stilleri */
 .portrait-box{margin:0 auto 34px;max-width:440px;text-align:center}
@@ -28,6 +40,9 @@ h1{font-size:clamp(34px,6vw,65px);line-height:1.08;margin:17px 0 12px;letter-spa
 .photo-frame img{width:100%;max-width:680px;height:auto;border-radius:14px;border:2px solid var(--gold);box-shadow:0 8px 25px #4b111015;display:block;margin:0 auto}
 .card .photo-frame img{max-width:100%;height:230px;object-fit:cover;margin-top:12px}
 .caption{font:12px Arial,sans-serif;color:var(--muted);margin-top:8px;font-style:italic}
+
+/* Giriş ve Amaç Kutusu */
+.purpose-box{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:28px 32px;margin:20px 0 10px;box-shadow:0 10px 30px #4b11100a}
 
 .section{padding:46px 0;border-bottom:1px solid var(--line);scroll-margin-top:105px}
 .kicker{font:11px Arial,sans-serif;letter-spacing:3px;color:#a47a36;text-transform:uppercase}
@@ -44,146 +59,39 @@ p{margin:0 0 15px}.lead{font-size:18px;color:#514040}
 footer{background:#500713;color:#f8eee5;padding:35px 22px;margin-top:50px;text-align:center}
 footer p{font-size:13px;max-width:850px;margin:8px auto}
 .small{font:12px Arial,sans-serif;color:var(--muted)}
-@media(max-width:700px){header{position:static}.headrow{justify-content:center}.brand{text-align:center;width:100%}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero-inner{padding:48px 7%}.section{padding:35px 0}main{padding:0 16px}}
+@media(max-width:700px){header{position:static}.headrow{justify-content:center}.brand{text-align:center;width:100%}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero-inner{padding:48px 7%}.section{padding:35px 0}main{padding:0 16px}.purpose-box{padding:20px}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="headrow">
-  <div class="brand">DÜNYANIN GÖZÜNDEN ATATÜRK<small>BİR LİDER • BİR VİZYON • BİR MİRAS</small></div>
+  <div class="brand">
+    <span data-tr="DÜNYANIN GÖZÜNDEN ATATÜRK" data-en="ATATÜRK THROUGH THE EYES OF THE WORLD">DÜNYANIN GÖZÜNDEN ATATÜRK</span>
+    <small data-tr="BİR LİDER • BİR VİZYON • BİR MİRAS" data-en="A LEADER • A VISION • A LEGACY">BİR LİDER • BİR VİZYON • BİR MİRAS</small>
+  </div>
   <nav>
-    <a href="#anasayfa">Ana Sayfa</a>
-    <a href="#hayati">Hayatı</a>
-    <a href="#askeri">Liderliği</a>
-    <a href="#egitim">Eğitim</a>
-    <a href="#doga">Doğa</a>
-    <a href="#anitkabir">Anıtkabir</a>
+    <a href="#anasayfa" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+    <a href="#amac" data-tr="Amaç" data-en="Purpose">Amaç</a>
+    <a href="#hayati" data-tr="Hayatı" data-en="Biography">Hayatı</a>
+    <a href="#askeri" data-tr="Liderliği" data-en="Leadership">Liderliği</a>
+    <a href="#egitim" data-tr="Eğitim" data-en="Education">Eğitim</a>
+    <a href="#doga" data-tr="Doğa" data-en="Nature">Doğa</a>
+    <a href="#anitkabir" data-tr="Anıtkabir" data-en="Anıtkabir">Anıtkabir</a>
+    <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">🌐 EN</button>
   </nav>
 </div></header>
 
 <main>
 <section class="hero" id="anasayfa">
  <div class="hero-inner">
-  <div class="eyebrow">Türkiye Cumhuriyeti'nin kurucusuna saygıyla</div>
-  <h1>Dünyanın Gözünden<br>Atatürk</h1>
+  <div class="eyebrow" data-tr="Türkiye Cumhuriyeti'nin kurucusuna saygıyla" data-en="With respect to the founder of the Republic of Turkey">Türkiye Cumhuriyeti'nin kurucusuna saygıyla</div>
+  <h1 data-tr="Dünyanın Gözünden<br>Atatürk" data-en="Atatürk Through the<br>Eyes of the World">Dünyanın Gözünden<br>Atatürk</h1>
   <div class="goldline"></div>
-  <p>Merhabalar! Bu web sitesinde Atatürk'ü yalnızca büyük bir komutan olarak değil; eğitime, insana, doğaya ve barışa değer veren çok yönlü bir dünya lideri olarak tanıtmak istedim. Onun hayatını, mücadelesini ve insan yönünü farklı başlıklarla keşfederken, bıraktığı mirasın bugün de neden önemli olduğunu birlikte göreceğiz. Siteme hoş geldiniz.</p>
-  <div class="hero-actions"><a class="btn gold" href="#hayati">Keşfetmeye Başla</a><a class="btn clear" href="#amac">Sitenin Amacı</a></div>
- </div>
-</section>
-
-<div class="portrait-box">
-  <img src="172b684ea1765cfb3edae3d31869f26a.jpg" alt="Gazi Mustafa Kemal Atatürk">
-  <div class="caption">Türkiye Cumhuriyeti'nin Kurucusu Gazi Mustafa Kemal Atatürk</div>
-</div>
-
-<section class="section" id="hayati">
- <div class="kicker">Bölüm 01 · Bir ömrün izleri</div>
- <h2>Atatürk'ün Hayatı</h2>
- <p class="lead">Mustafa Kemal Atatürk, bir milletin bağımsızlık mücadelesine önderlik eden ve Türkiye Cumhuriyeti'ni kuran asker ve devlet adamıdır.</p>
- <p>Mustafa Kemal, 1881 yılında Selanik'te dünyaya geldi. Babası Ali Rıza Efendi, annesi Zübeyde Hanım'dır. Çocukluk yılları Selanik'te geçti. Küçük yaşta öğrenmeye merak duydu; özellikle okumaya, düşünmeye ve çevresini gözlemlemeye önem verdi. Babasını çocuk yaşta kaybetmesi ailesinin yaşamını değiştirdi. Bir süre dayısının çiftliğinde kaldıktan sonra eğitimine devam etmek üzere Selanik'e döndü.</p>
- 
- <h3>Eğitim hayatı: Selanik'ten İstanbul'a</h3>
- <p>Öğrenimine önce Hafız Mehmet Efendi'nin mahalle mektebinde başladı. Daha sonra babasının isteğiyle, dönemin yenilikçi okullarından Şemsi Efendi Mektebi'ne geçti. Kısa süre Selanik Mülkiye Rüştiyesi'nde okudu; asker olma isteği ağır basınca 1893'te Selanik Askerî Rüştiyesi'ne girdi. Matematik öğretmeni Yüzbaşı Mustafa Bey, başarılı öğrencisine “Kemal” adını verdi. Böylece adı Mustafa Kemal oldu.</p>
- <p>1896'da Manastır Askerî İdadisi'ne başladı ve burada tarih, edebiyat ve fikir dünyasına ilgisi gelişti. 1899'da İstanbul'daki Harp Okulu'na girdi. 1902'de teğmen rütbesiyle mezun oldu. Ardından Harp Akademisi'nde eğitim gördü ve 11 Ocak 1905'te kurmay yüzbaşı olarak mezuniyetini tamamladı. Bu eğitim, askerî bilgisinin yanında planlama ve liderlik yeteneklerinin gelişmesine katkı sağladı.</p>
- 
- <div class="photo-frame">
-   <img src="6393c871b8de980d9b4cfdd30649e503.jpg" alt="Atatürk'ün Selanik'te Doğduğu Ev">
-   <div class="caption">Mustafa Kemal Atatürk'ün Selanik'te dünyaya geldiği ev</div>
- </div>
-
- <h3>Askerlik ve ülke mücadelesi</h3>
- <p>Mezuniyetinden sonra Şam'daki 5. Ordu'da göreve başladı; daha sonra farklı görevlerle ülkenin çeşitli bölgelerinde bulundu. Trablusgarp Savaşı'nda, Balkan Savaşları'nda ve Birinci Dünya Savaşı'nda görev aldı. 1915'te Çanakkale Cephesi'nde gösterdiği başarı, onun askerî liderliğini geniş kitlelere tanıttı. Anafartalar'daki komutanlığıyla öne çıktı.</p>
- <p>Mondros Ateşkes Antlaşması sonrasında ülkenin işgal edilmesi üzerine, 19 Mayıs 1919'da Samsun'a çıktı. Bu tarih, Millî Mücadele'nin başlangıcı olarak kabul edilir. Amasya Genelgesi, Erzurum ve Sivas kongreleriyle mücadele örgütlendi. 23 Nisan 1920'de Türkiye Büyük Millet Meclisi açıldı. Mustafa Kemal, Meclis Başkanı seçildi ve Kurtuluş Savaşı'nın askerî ve siyasi liderliğini üstlendi.</p>
- <p>Sakarya Meydan Muharebesi ve Büyük Taarruz'un başarıyla sonuçlanmasının ardından bağımsızlık yolunda önemli bir aşama geçildi. 29 Ekim 1923'te Cumhuriyet ilan edildi ve Mustafa Kemal Atatürk Türkiye Cumhuriyeti'nin ilk Cumhurbaşkanı oldu. 1938'deki vefatına kadar ülkenin çağdaşlaşması için siyasi, toplumsal, eğitimsel ve kültürel alanlarda yeniliklere öncülük etti.</p>
- 
- <div class="timeline">
-  <div class="event"><div class="year">1881</div><p>Selanik'te doğdu.</p></div>
-  <div class="event"><div class="year">1893–1905</div><p>Askerî Rüştiye, Manastır Askerî İdadisi, Harp Okulu ve Harp Akademisi eğitimlerini tamamladı.</p></div>
-  <div class="event"><div class="year">1915</div><p>Çanakkale Cephesi'nde önemli askerî başarılar kazandı.</p></div>
-  <div class="event"><div class="year">19 MAYIS 1919</div><p>Samsun'a çıkarak Millî Mücadele sürecini başlattı.</p></div>
-  <div class="event"><div class="year">29 EKİM 1923</div><p>Türkiye Cumhuriyeti ilan edildi; ilk Cumhurbaşkanı oldu.</p></div>
-  <div class="event"><div class="year">10 KASIM 1938</div><p>İstanbul Dolmabahçe Sarayı'nda hayatını kaybetti.</p></div>
-  <div class="event"><div class="year">10 KASIM 1953</div><p>Naaşı Anıtkabir'e taşındı.</p></div>
- </div>
-</section>
-
-<section class="section" id="askeri">
- <div class="kicker">Bölüm 02 · Cesaret ve bağımsızlık</div>
- <h2>1. Askerî Liderliği</h2>
- <p>Çanakkale ve Hatay gibi dönüm noktalarını anlatan fotoğrafları seçtim. Çünkü bu fotoğraflar onun cesaretini ve vatan sevgisini en sade hâliyle dünyaya sunuyor. Atatürk'ün askerî liderliği, yalnızca savaş meydanlarındaki başarılarıyla değil; zor koşullarda doğru kararlar alması, askerlerine güven vermesi ve bağımsızlık hedefinden vazgeçmemesiyle de anlam kazanır.</p>
- <p>Çanakkale'de gösterdiği kararlılık, Millî Mücadele yıllarında üstlendiği sorumluluk ve ülkenin bağımsızlığı için yürüttüğü mücadele, onun liderlik anlayışının önemli örnekleridir. Hatay'ın ana vatana katılması için de diplomatik çaba göstermiş; bu hedef, vefatından sonra 1939 yılında gerçekleşmiştir.</p>
- 
- <div class="photo-frame">
-   <img src="587923453f42dc494067cbdf37dd617e.jpg" alt="Atatürk Cephede">
-   <div class="caption">Mustafa Kemal Atatürk cephede siperleri incelerken</div>
- </div>
-</section>
-
-<section class="section" id="egitim">
- <div class="kicker">Bölüm 03 · Bilimin ışığında</div>
- <h2>2. Eğitime Verdiği Değer</h2>
- <p>Kara tahta başında yeni harfleri öğrettiği ve sınıfta öğrencilerle birlikte olduğu fotoğrafları seçtim. Çünkü Atatürk, bir milletin asıl ilerlemesinin eğitimle mümkün olacağına inanan bir liderdi. Eğitimin yaygınlaşmasını, bilimin rehber alınmasını ve çocukların çağdaş bilgiyle yetişmesini ülkenin geleceği açısından çok önemli görüyordu.</p>
- <p>Harf İnkılabı sonrasında yeni Türk harflerini halka tanıtmak için yurt gezilerine çıktı; kara tahta başında vatandaşlara yeni harfleri anlattı. Öğretmenlere büyük değer verdi ve eğitimin yalnızca okul binalarıyla sınırlı kalmaması, toplumun her kesimine ulaşması gerektiğini savundu. Onun eğitim anlayışında akıl, bilim, merak ve özgür düşünce önemli bir yere sahipti.</p>
- 
- <div class="photo-frame">
-   <img src="08f2fa4cab3fb65662be563fa69dc57e.jpg" alt="Başöğretmen Atatürk Kara Tahta Başında">
-   <div class="caption">Başöğretmen Mustafa Kemal Atatürk yeni Türk harflerini öğretirken (1928)</div>
- </div>
-</section>
-
-<section class="section" id="doga">
- <div class="kicker">Bölüm 04 · İnsan ve doğa</div>
- <h2>3. İnsani Yönü ve Doğa Sevgisi</h2>
- <p>Köpeği Fox ile olan samimi karesini ve doğayla iç içe dinlendiği fotoğrafları seçtim. Bu fotoğraflar onun ne kadar şefkatli, doğayı ve hayvanları seven bir insan olduğunu hatırlatıyor. Atatürk'ün kişiliğini anlamak için yalnızca resmî görevlerine değil, günlük yaşamındaki ilgi alanlarına ve canlılara yaklaşımına da bakmak gerekir.</p>
- <p>Atatürk kitap okumayı, müzik dinlemeyi, ata binmeyi ve doğada vakit geçirmeyi severdi. Atatürk Orman Çiftliği'nin kurulmasına öncülük etti ve çalışmaları yakından takip etti. Yalova'daki yürüyüşleri ve doğayla ilgili duyarlılığı, çevreye verdiği önemi gösteren örnekler arasında anılır.</p>
- 
- <div class="cardgrid">
-  <article class="card">
-    <h3>Fox ve hayvan sevgisi</h3>
-    <p>Hayvanlara duyduğu yakınlık, onun günlük yaşamındaki daha kişisel ve sıcak yönlerden birini gösterir.</p>
-    <div class="photo-frame">
-      <img src="992f48c27284c478161fa91993207701.jpg" alt="Atatürk ve köpeği Fox">
-      <div class="caption">Atatürk ve çok sevdiği köpeği Fox</div>
-    </div>
-  </article>
-  <article class="card">
-    <h3>Doğa ve toprak sevgisi</h3>
-    <p>Doğayla iç içe zaman geçirmesi, tarıma ve çevreye gösterdiği özenle birlikte hatırlanır.</p>
-    <div class="photo-frame">
-      <img src="6c2e197f9deacbc519f030fc0bf94abb.jpg" alt="Atatürk Doğada">
-      <div class="caption">Atatürk tarım çalışmalarını incelerken doğayla iç içe</div>
-    </div>
-  </article>
- </div>
-</section>
-
-<section class="section" id="anitkabir">
- <div class="kicker">Bölüm 05 · Sonsuz hatıra</div>
- <h2>Vefatı ve Anıtkabir</h2>
- <p>Mustafa Kemal Atatürk, uzun süredir mücadele ettiği hastalığı nedeniyle 10 Kasım 1938 Perşembe günü saat 09.05'te İstanbul'daki Dolmabahçe Sarayı'nda hayatını kaybetti. Vefat haberi ülkede ve dünyada büyük üzüntüyle karşılandı. Cenazesi, 21 Kasım 1938'de Ankara Etnografya Müzesi'ndeki geçici kabrine törenle konuldu.</p>
- <p>Atatürk için yapılacak anıt mezarın yeri olarak Ankara'daki Rasattepe seçildi. Anıtkabir'in inşası 1944'te başladı. Yapı tamamlandıktan sonra Atatürk'ün naaşı, 10 Kasım 1953'te düzenlenen törenle Etnografya Müzesi'nden alınarak Anıtkabir'deki ebedî istirahatgâhına taşındı. Anıtkabir bugün hem bir anıt mezar hem de Cumhuriyet tarihini ve Millî Mücadele'yi anlatan önemli bir ziyaret yeridir.</p>
- 
- <div class="photo-frame">
-   <img src="bc8fcff66086f7de8772e9afaa1e62f7.jpg" alt="Anıtkabir Ankara">
-   <div class="caption">Anıtkabir ve Türk Yıldızları, Ankara</div>
- </div>
-
- <div class="quote">“Atatürk'ü anlamak, yalnızca geçmişi hatırlamak değil; aklın, bilimin, barışın ve bağımsızlığın değerini geleceğe taşımaktır.”</div>
-</section>
-
-<section class="section" id="amac">
- <div class="kicker">Bölüm 06 · Bu sitenin mesajı</div>
- <h2>Sitenin Amacı</h2>
- <p class="lead">Bu sitenin amacı, yabancı ziyaretçilere Atatürk'ün yalnızca büyük bir komutan olmadığını; aynı zamanda barışçıl, çağdaş ve çok yönlü bir dünya lideri olduğunu hissettirmektir. Onun askerî başarılarını, eğitime verdiği önemi, insan sevgisini ve doğaya duyduğu saygıyı bir arada sunarak farklı ülkelerden ziyaretçilerin Atatürk'ü daha yakından tanımasını istiyorum.</p>
- <p>Bu sayfaları gezerken Atatürk'ün hayatından, düşüncelerinden ve bıraktığı mirastan yeni şeyler öğrenmeni dilerim. Ziyaretin için teşekkür ederim. Siteme hoş geldin!</p>
-</section>
-</main>
-
-<footer>
- <div style="color:#e6c77f;letter-spacing:3px;font-size:12px">✦ DÜNYANIN GÖZÜNDEN ATATÜRK ✦</div>
- <p>Bu çalışma eğitim amacıyla hazırlanmıştır. Tarihî bilgiler için resmî ve güvenilir kaynaklardan yararlanılmıştır.</p>
- <p class="small" style="color:#d8c5bd">© Eğitim projesi · Türkiye</p>
-</footer>
-</body>
-</html>
+  <p data-tr="Merhabalar! Bu web sitesinde Atatürk'ü yalnızca büyük bir komutan olarak değil; eğitime, insana, doğaya ve barışa değer veren çok yönlü bir dünya lideri olarak tanıtmak istedim. Siteme hoş geldiniz." data-en="Hello! On this website, I wanted to introduce Atatürk not only as a great commander, but as a multifaceted world leader who valued education, humanity, nature, and peace. Welcome to my site.">Merhabalar! Bu web sitesinde Atatürk'ü yalnızca büyük bir komutan olarak değil; eğitime, insana, doğaya ve barışa değer veren çok yönlü bir dünya lideri olarak tanıtmak istedim. Siteme hoş geldiniz.</p>
+  
+  <div class="hero-actions">
+    <a class="btn gold" href="#amac" data-tr="📌 Sitenin Amacı" data-en="📌 Purpose of the Site">📌 Sitenin Amacı</a>
+    <a class="btn gold" href="#hayati" data-tr="📖 Hayat Hikayesi" data-en="📖 Life Story">📖 Hayat Hikayesi</a>
+    <a class="btn clear" href="#askeri" data-tr="⚔️ 1. Askerî Liderliği" data-en="⚔️ 1. Military Leadership">⚔️ 1. Askerî Liderliği</a>
+    <a class="btn clear" href="#egitim" data-tr="📚 2. Eğitime Verdiği Değer" data-en="📚 2. Value Given to Education">📚 2. Eğitime Verdiği Değer</a>
+    <a class="btn clear" href="#
